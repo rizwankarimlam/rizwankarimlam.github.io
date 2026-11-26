@@ -110,7 +110,7 @@ nav .cv{flex:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:
 .lang{color:var(--mute);font-size:15px}
 
 /* projects */
-.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(14,19,17,.06);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s}
 .card:hover{transform:translateY(-3px)}
 .ico{width:48px;height:48px;border-radius:14px;background:var(--shirt);display:grid;place-items:center}
@@ -120,6 +120,10 @@ nav .cv{flex:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:
 .chip{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
 .card a.gh{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:var(--blue2);text-decoration:none;min-height:44px}
 .card a.gh:hover{text-decoration:underline}
+.card .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.card a.demo{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--lime);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.card a.demo:hover{filter:brightness(1.08)}
+.new{font:600 12px Inter,sans-serif;background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:99px;vertical-align:3px;margin-left:6px}
 
 /* timeline */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
@@ -272,12 +276,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icons={
 mail:'<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/><path d="M12 3l1.5 2"/>',
 key:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/>',
-cipher:'<path d="M4 7h7M4 12h10M4 17h6"/><path d="M15 5l5 5-5 5"/>'};
+cipher:'<path d="M4 7h7M4 12h10M4 17h6"/><path d="M15 5l5 5-5 5"/>',
+soc:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13l3-3 2 2 4-4"/><path d="M9 21h6M12 17v4"/>'};
 const projects=[
+{n:'Mini SOC Dashboard',i:'soc',isNew:1,d:'A security monitoring dashboard that analyses SSH, web server and firewall logs to detect brute force, port scans, SQL injection and XSS, mapped to MITRE ATT&CK. Built for SOC analysts to spot threats quickly and investigate suspicious IPs.',t:['Python','Streamlit','Pandas','Plotly','Regex','AbuseIPDB API','Pytest'],u:'https://github.com/rizwankarimlam/Mini-SOC-Dashboard',demo:'https://mini-soc-dashboard.streamlit.app/'},
 {n:'PhishGuard',i:'mail',d:'An educational phishing-email analyser with a Streamlit dashboard. Upload .eml or .txt files and it checks headers, suspicious or shortened URLs, punycode and urgent wording, then scores each email as safe, suspicious or malicious, with JSON or PDF reports.',t:['Python','Streamlit','Email security'],u:'https://github.com/rizwankarimlam/PhishGuard'},
 {n:'Password Strength Checker',i:'key',d:'A tool that evaluates how strong a password is and gives feedback on how to make it harder to crack.',t:['Python','Password security'],u:'https://github.com/rizwankarimlam/Password-Strength-Checker_V3'},
 {n:'Caesar & Vigenère Cipher Tool',i:'cipher',d:'A Python tool to encrypt and decrypt text with two classic ciphers, Caesar and Vigenère, built to explore the basics of cryptography.',t:['Python','Cryptography'],u:'https://github.com/rizwankarimlam/Caesar-Cipher-and-Vigen-re-Cipher-Encryption-Decryption-Tool-Python-'}];
-document.getElementById('projList').innerHTML=projects.map(p=>`<article class="card"><div class="ico"><svg viewBox="0 0 24 24">${icons[p.i]}</svg></div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="chips">${p.t.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><a class="gh" href="${esc(p.u)}" target="_blank" rel="noopener">View on GitHub →</a></article>`).join('');
+document.getElementById('projList').innerHTML=projects.map(p=>`<article class="card"><div class="ico"><svg viewBox="0 0 24 24">${icons[p.i]}</svg></div><h3>${esc(p.n)}${p.isNew?' <span class="new">New</span>':''}</h3><p>${esc(p.d)}</p><div class="chips">${p.t.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><div class="links">${p.demo?`<a class="demo" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>`:''}<a class="gh" href="${esc(p.u)}" target="_blank" rel="noopener">View on GitHub →</a></div></article>`).join('');
 
 const tl=(id,rows)=>document.getElementById(id).innerHTML=rows.map(r=>`<li class="${r.now?'now':''}"><div class="t">${esc(r.t)}</div><h3>${esc(r.r)}</h3><div class="o">${esc(r.o)}</div></li>`).join('');
 tl('expList',[
@@ -291,7 +297,7 @@ tl('leadList',[
 
 const skills=[
 ['Cybersecurity',['Digital forensics','OSINT','Network fundamentals']],
-['Security tools',['Wireshark','FTK Imager','Magnet AXIOM','Oxygen Forensics']],
+['Security tools',['Wireshark','FTK Imager','Magnet AXIOM','Oxygen Forensics','MITRE ATT&CK','Log analysis']],
 ['Programming',['Python','C','C++','Java']],
 ['Core CS',['Data structures','Algorithms','OOP','Artificial intelligence','Problem solving']],
 ['Systems',['Computer networks','Linux basics','Windows basics']],
