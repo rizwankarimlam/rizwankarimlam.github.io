@@ -126,7 +126,11 @@ nav .cv{flex:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:
 .card.feat{grid-column:1/-1}
 .feats{margin:0;padding-left:20px;color:var(--ink);font-size:15px;display:grid;gap:6px}
 .feats li::marker{color:var(--lime)}
+.fypb{font:600 12px Inter,sans-serif;background:var(--deep);color:#fff;padding:3px 9px;border-radius:99px;vertical-align:4px;margin-left:8px;white-space:nowrap}
+.card p.pfull{flex:0;font-size:14px;color:var(--mute);margin-top:-6px}
+.card p.psup{flex:0;font-size:14px;color:var(--ink);background:#f0fdf4;border:1px solid #dcfce7;border-radius:10px;padding:8px 12px}
 .new{font:600 12px Inter,sans-serif;background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:99px;vertical-align:3px;margin-left:6px}
+
 
 /* timeline */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
@@ -142,6 +146,16 @@ nav .cv{flex:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .sk{border-top:3px solid var(--shirt);padding-top:14px}
 .sk h3{font-size:16px;margin-bottom:10px}
+
+.langs{margin-top:36px}
+.langs h3{font-size:16px;margin-bottom:12px}
+.lrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lg{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:#f0fdf4}
+.lgt b{display:block;font-family:"Space Grotesk";font-size:20px;color:var(--deep);line-height:1.2}
+.lgt span{font-size:14px;color:var(--mute)}
+.dots{display:flex;gap:6px;flex:none}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--lime)}.dots i.off{background:#d1d5db}
+@media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr)}}
 
 /* awards / certs */
 .aw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:44px}
@@ -208,7 +222,7 @@ footer p{color:#bbf7d0;margin:0 0 26px;max-width:40em}
 <div>
 <p>I'm a Computer Science and Engineering undergraduate at Daffodil International University with a strong passion for cybersecurity and emerging technologies. I work in C, C++, Java and Python, and I enjoy problem-solving and technical analysis.</p>
 <p>As Vice President of the DIU Cyber Security Club and Research Head of its Research Wing, I've led teams, run events and helped other students get into security. I also bring an interest in marketing and communication, so I'm comfortable working across technical and business teams.</p>
-<p class="lang">Based in Dhaka, Bangladesh · Bangla (native), English (professional working proficiency)</p>
+<p class="lang">Based in Dhaka, Bangladesh</p>
 </div>
 </div></section>
 
@@ -228,6 +242,13 @@ footer p{color:#bbf7d0;margin:0 0 26px;max-width:40em}
 <section class="band" id="skills"><div class="wrap">
 <h2>Skills</h2>
 <div class="skills" id="skillList"></div>
+<div class="langs">
+<h3>Languages</h3>
+<div class="lrow">
+<div class="lg"><div class="lgt"><b>Bangla</b><span>Native</span></div><div class="dots" aria-label="5 of 5"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="lg"><div class="lgt"><b>English</b><span>Professional working proficiency</span></div><div class="dots" aria-label="4 of 5"><i></i><i></i><i></i><i></i><i class="off"></i></div></div>
+</div>
+</div>
 </div></section>
 
 <section class="band" id="achievements"><div class="wrap">
@@ -281,14 +302,16 @@ mail:'<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/><path d="M12 3l1.5 2"/>',
 key:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/>',
 cipher:'<path d="M4 7h7M4 12h10M4 17h6"/><path d="M15 5l5 5-5 5"/>',
 img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/><path d="M14 3v3M17 4l-1 2"/>',
+net:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><circle cx="12" cy="11" r="2.5"/><path d="M12 13.5V17"/>',
 soc:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13l3-3 2 2 4-4"/><path d="M9 21h6M12 17v4"/>'};
 const projects=[
-{n:'Image Tamper Detector',i:'img',isNew:1,feat:1,d:'A digital forensics tool that detects edited or manipulated photos using classic forensic techniques and machine learning, and highlights exactly where an image was tampered.',f:['Detects copy-move, splicing and retouching with ELA, noise and double-JPEG analysis','Random Forest (72% accuracy) and CNN models trained on the CASIA 2.0 dataset','Heatmap of suspicious regions plus a PDF forensic report with SHA-256 chain of custody'],t:['Python','OpenCV','scikit-learn','PyTorch','NumPy','Pandas','Matplotlib','Streamlit','ONNX'],u:'https://github.com/rizwankarimlam/Image-Tamper-Detector',demo:'https://image-tamper-detector.streamlit.app/'},
+{n:'Honeypot Attack Analysis',i:'net',fyp:1,feat:1,full:'Design and Implementation of an Intelligent Honeypot-Based Network Attack Detection and Analysis System',d:'Internet-facing SSH servers are attacked constantly, but raw honeypot logs are huge and hard to read. This project runs a Cowrie SSH honeypot with an ELK dashboard in Docker, turns the logs into labelled attacker sessions (scan, brute force, credential check, shell recon, malware dropper, tunnel abuse) and trains machine-learning models to recognise the behaviour early in a session.',f:['Extra Trees reached macro-F1 0.80 versus 0.15 for a majority baseline on 222,767 sessions (IP-grouped cross-validation); about 0.67 under a chronological split','Web-attack demo with early-warning alerts mapped to OWASP Top 10 and MITRE ATT&CK, plus a downloadable report','Limitations reported openly: tunnel abuse is hard to separate before login (F1 about 0.24) and post-login prediction is weak (ROC-AUC 0.57–0.65)'],t:['Python','Cowrie','Docker','Elasticsearch','Logstash','Kibana','scikit-learn','XGBoost','Pandas','WSL2','HTML / JavaScript'],u:'https://github.com/rizwankarimlam/Honeypot-Attack-Analysis',demo:'https://rizwankarimlam.github.io/Honeypot-Attack-Analysis/'},
+{n:'Image Tamper Detector',i:'img',feat:1,d:'A digital forensics tool that detects edited or manipulated photos using classic forensic techniques and machine learning, and highlights exactly where an image was tampered.',f:['Detects copy-move, splicing and retouching with ELA, noise and double-JPEG analysis','Random Forest (72% accuracy) and CNN models trained on the CASIA 2.0 dataset','Heatmap of suspicious regions plus a PDF forensic report with SHA-256 chain of custody'],t:['Python','OpenCV','scikit-learn','PyTorch','NumPy','Pandas','Matplotlib','Streamlit','ONNX'],u:'https://github.com/rizwankarimlam/Image-Tamper-Detector',demo:'https://image-tamper-detector.streamlit.app/'},
 {n:'Mini SOC Dashboard',i:'soc',d:'A security monitoring dashboard that analyses SSH, web server and firewall logs to detect brute force, port scans, SQL injection and XSS, mapped to MITRE ATT&CK. Built for SOC analysts to spot threats quickly and investigate suspicious IPs.',t:['Python','Streamlit','Pandas','Plotly','Regex','AbuseIPDB API','Pytest'],u:'https://github.com/rizwankarimlam/Mini-SOC-Dashboard',demo:'https://mini-soc-dashboard.streamlit.app/'},
 {n:'PhishGuard',i:'mail',d:'An educational phishing-email analyser with a Streamlit dashboard. Upload .eml or .txt files and it checks headers, suspicious or shortened URLs, punycode and urgent wording, then scores each email as safe, suspicious or malicious, with JSON or PDF reports.',t:['Python','Streamlit','Email security'],u:'https://github.com/rizwankarimlam/PhishGuard'},
 {n:'Password Strength Checker',i:'key',d:'A tool that evaluates how strong a password is and gives feedback on how to make it harder to crack.',t:['Python','Password security'],u:'https://github.com/rizwankarimlam/Password-Strength-Checker_V3'},
 {n:'Caesar & Vigenère Cipher Tool',i:'cipher',d:'A Python tool to encrypt and decrypt text with two classic ciphers, Caesar and Vigenère, built to explore the basics of cryptography.',t:['Python','Cryptography'],u:'https://github.com/rizwankarimlam/Caesar-Cipher-and-Vigen-re-Cipher-Encryption-Decryption-Tool-Python-'}];
-document.getElementById('projList').innerHTML=projects.map(p=>`<article class="card${p.feat?' feat':''}"><div class="ico"><svg viewBox="0 0 24 24">${icons[p.i]}</svg></div><h3>${esc(p.n)}${p.isNew?' <span class="new">New</span>':''}</h3><p>${esc(p.d)}</p>${p.f?`<ul class="feats">${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="chips">${p.t.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><div class="links">${p.demo?`<a class="demo" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>`:''}<a class="gh" href="${esc(p.u)}" target="_blank" rel="noopener">View on GitHub →</a></div></article>`).join('');
+document.getElementById('projList').innerHTML=projects.map(p=>`<article class="card${p.feat?' feat':''}"><div class="ico"><svg viewBox="0 0 24 24">${icons[p.i]}</svg></div><h3>${esc(p.n)}${p.isNew?' <span class="new">New</span>':''}${p.fyp?' <span class="fypb">Final Year Project</span>':''}</h3>${p.full?`<p class="pfull">${esc(p.full)}</p>`:''}<p>${esc(p.d)}</p>${p.f?`<ul class="feats">${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${p.sup?`<p class="psup">${esc(p.sup)}</p>`:''}<div class="chips">${p.t.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><div class="links">${p.demo?`<a class="demo" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>`:''}<a class="gh" href="${esc(p.u)}" target="_blank" rel="noopener">View on GitHub →</a></div></article>`).join('');
 
 const tl=(id,rows)=>document.getElementById(id).innerHTML=rows.map(r=>`<li class="${r.now?'now':''}"><div class="t">${esc(r.t)}</div><h3>${esc(r.r)}</h3><div class="o">${esc(r.o)}</div></li>`).join('');
 tl('expList',[
@@ -302,11 +325,11 @@ tl('leadList',[
 
 const skills=[
 ['Cybersecurity',['Digital forensics','Image forensics','OSINT','Network fundamentals']],
-['Machine learning',['scikit-learn','PyTorch','OpenCV','NumPy','Pandas']],
-['Security tools',['Wireshark','FTK Imager','Magnet AXIOM','Oxygen Forensics','MITRE ATT&CK','Log analysis']],
+['Machine learning',['scikit-learn','XGBoost','PyTorch','OpenCV','NumPy','Pandas']],
+['Security tools',['Wireshark','FTK Imager','Magnet AXIOM','Oxygen Forensics','Cowrie honeypot','ELK Stack','MITRE ATT&CK','Log analysis']],
 ['Programming',['Python','C','C++','Java']],
 ['Core CS',['Data structures','Algorithms','OOP','Artificial intelligence','Problem solving']],
-['Systems',['Computer networks','Linux basics','Windows basics']],
+['Systems',['Computer networks','Docker','Linux basics','Windows basics','WSL2']],
 ['Tools & soft skills',['MS Office','Google Workspace','Canva','CapCut','Leadership','Communication','Teamwork']]];
 document.getElementById('skillList').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><div class="chips">${l.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`).join('');
 
